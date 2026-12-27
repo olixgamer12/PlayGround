@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chaos Arena: Soviet vs Toon</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">☭</span><div><b>CAOS ARENA</b><small>SOVIET × TOON</small></div></div>
+    <div id="status" class="status">SELEÇÃO DE LUTADORES</div>
+    <button id="soundBtn" class="icon-btn" aria-label="Som">♪</button>
+  </header>
+
+  <main>
+    <section id="selectScreen" class="screen active">
+      <aside class="panel roster-panel">
+        <div class="panel-title"><span>01</span><h2>ROSTER</h2></div>
+        <div id="rosterTabs" class="tabs"><button class="tab active" data-tab="soviet">SOVIÉTICOS</button><button class="tab" data-tab="chaos">CAÓTICOS</button></div>
+        <div id="roster" class="roster"></div>
+      </aside>
+
+      <section class="arena-preview">
+        <canvas id="previewCanvas" width="720" height="420"></canvas>
+        <div class="preview-overlay"><span>ARENA 04</span><b>PROLETARIADO PAVILHÃO</b></div>
+        <div id="fightInfo" class="fight-info"></div>
+      </section>
+
+      <aside class="panel dossier-panel">
+        <div class="panel-title"><span>02</span><h2>DOSSIÊ</h2></div>
+        <div id="dossier" class="dossier"></div>
+      </aside>
+    </section>
+
+    <section id="fightScreen" class="screen">
+      <div class="hud">
+        <div class="fighter-hud left-hud"><canvas id="portraitP1" width="62" height="62"></canvas><div><b id="nameP1">P1</b><div class="health"><i id="hpP1"></i></div></div></div>
+        <div class="round"><small id="roundLabel">ROUND</small><b id="timer">60</b></div>
+        <div class="fighter-hud right-hud"><div><b id="nameP2">P2</b><div class="health"><i id="hpP2"></i></div></div><canvas id="portraitP2" width="62" height="62"></canvas></div>
+      </div>
+      <canvas id="gameCanvas" width="960" height="540"></canvas>
+      <div id="gameMessage" class="game-message">3</div>
+      <div class="controls">
+        <div><b>P1</b><span>A/D mover · W pular · F golpe · G especial</span></div>
+        <button id="backBtn" class="text-btn">SAIR</button>
+        <div class="right-controls"><b>P2</b><span>←/→ mover · ↑ pular · K golpe · L especial</span></div>
+      </div>
+      <div class="touch-controls">
+        <div class="touch-left"><button data-key="a">◀</button><button data-key="d">▶</button><button data-key="w">▲</button></div>
+        <div class="touch-right"><button data-key="f">F</button><button data-key="g">SP</button></div>
+      </div>
+    </section>
+  </main>
+
+  <button id="fightBtn" class="fight-btn">INICIAR CONFRONTO <span>→</span></button>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
